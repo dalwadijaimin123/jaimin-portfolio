@@ -1,6 +1,6 @@
 # Dalwadi Jaimin — Portfolio V2
 
-A premium, accessible portfolio for Dalwadi Jaimin, built with plain HTML, CSS, and JavaScript. No build system, package installation or framework required.
+A portfolio for Dalwadi Jaimin, built with HTML, CSS, JavaScript, and a React-powered ThreeUI Kage experience.
 
 ## Features
 
@@ -12,16 +12,19 @@ A premium, accessible portfolio for Dalwadi Jaimin, built with plain HTML, CSS, 
 - Copy-to-clipboard email action and email-client contact form
 - SEO / OpenGraph metadata, SVG favicon and cover image
 - Ready for Vercel static deployment
+- ThreeUI Kage full-page experience at `/experience`, accessible from the portfolio navigation
 
 ## Run locally
 
 From this folder, run:
 
 ```bash
-python -m http.server 8000
+npm ci
+npm run build
+python -m http.server 8000 --directory dist
 ```
 
-Visit http://localhost:8000. Alternatively, open `index.html` in a browser; serving locally is preferable for testing routing and assets.
+Visit http://localhost:8000. The built Kage experience can be opened at http://localhost:8000/experience.html (Vercel serves its clean URL, `/experience`).
 
 ## Deploy to GitHub and Vercel
 
@@ -37,10 +40,14 @@ git remote add origin https://github.com/YOUR_USERNAME/jaimin-portfolio-v2.git
 git push -u origin main
 ```
 
-3. Open [Vercel New Project](https://vercel.com/new), import the repository, select **Other** as the framework preset, leave the build command empty, and set output directory to `.` if prompted.
+3. Open [Vercel New Project](https://vercel.com/new), import the repository, select **Other** as the framework preset, use the build command `npm run build`, and set the output directory to `dist` if prompted.
 4. Deploy. Vercel will provide an actual `.vercel.app` domain when deployment finishes.
 
 You can also deploy with `npx vercel --prod` after logging in with Vercel CLI.
+
+## ThreeUI Kage source
+
+The registered source files and local landing-page assets are included under `src/shaders` and `public/landing-pages`. The build compiles the Kage export directly from the registered component source and uses its original frame and typography controls. The configured props are in `src/experience.tsx`.
 
 ## Customize
 
