@@ -14,6 +14,17 @@
   window.addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateScroll); } }, {passive:true});
   window.addEventListener('resize', updateScroll); updateScroll();
 
+  // Journey line fills as the reader scrolls through it.
+  const timeline = $('#timeline');
+  function fillTimeline() {
+    const box = timeline.getBoundingClientRect();
+    const done = Math.max(0, Math.min(1, (innerHeight * .7 - box.top) / box.height));
+    timeline.style.setProperty('--done', done);
+    [...timeline.children].forEach(step => step.classList.toggle('lit', step.offsetTop <= done * box.height));
+  }
+  window.addEventListener('scroll', fillTimeline, {passive:true});
+  window.addEventListener('resize', fillTimeline); fillTimeline();
+
   const menuButton = $('#menu-button');
   const nav = $('#nav');
   function closeMenu() { nav.classList.remove('open'); menuButton.setAttribute('aria-expanded','false'); menuButton.setAttribute('aria-label','Open navigation'); }
@@ -39,20 +50,6 @@
     const navObserver = new IntersectionObserver(entries => entries.forEach(entry => {if (entry.isIntersecting) { $$('.nav a').forEach(link => link.classList.toggle('current',link.hash === '#'+entry.target.id)); }}),{rootMargin:'-25% 0px -65% 0px'});
     $$('main section[id]').forEach(section => navObserver.observe(section));
   } else { $$('[data-reveal]').forEach(element => element.classList.add('revealed')); }
-
-  const projectData = {
-    commerce: {title:'Form / Commerce',kicker:'02 / EDITORIAL STOREFRONT',description:'An exploratory direction for a minimal lifestyle-commerce experience, prioritizing generous space, tactile visual language and a clear path from discovery to product.',points:['Distinctive, product-led editorial layout','Responsive product cards and simplified navigation','Accessible buying flow and clear product information']},
-    assistant: {title:'Workspace / AI',kicker:'03 / PRODUCT UI EXPLORATION',description:'An experimental interface direction for an AI-enabled workspace — balancing calm visuals, clear affordances and approachable workflows.',points:['Conversational entry point and reusable layout patterns','Focused dashboard with clear information hierarchy','Design direction for accessible, responsive interactions']}
-  };
-  const projectDialog = $('#project-dialog');
-  $$('.project-open').forEach(button => button.addEventListener('click', () => {
-    const info = projectData[button.dataset.project]; if (!info) return;
-    $('#project-dialog-kicker').textContent = info.kicker; $('#project-dialog-title').textContent = info.title; $('#project-dialog-description').textContent = info.description;
-    $('#project-dialog-points').replaceChildren(...info.points.map(point => { const li=document.createElement('li');li.textContent=point;return li;}));
-    projectDialog.showModal();
-  }));
-  $('#project-close').addEventListener('click', () => projectDialog.close());
-  projectDialog.addEventListener('click', event => {if (event.target === projectDialog) projectDialog.close();});
 
   const commandDialog = $('#command-dialog'); const commandInput = $('#command-input');
   function filterCommands() { const search = commandInput.value.trim().toLowerCase(); let count=0; $$('#command-list button').forEach(button => { const show=button.textContent.toLowerCase().includes(search);button.hidden=!show;if(show) count++; }); $('#command-empty').hidden=count>0; }
