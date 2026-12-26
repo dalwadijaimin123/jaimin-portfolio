@@ -1,0 +1,18 @@
+/* 3D and motion layer. Delete this file and effects3d.js to undo. */
+html{scroll-behavior:smooth}
+.tilt{position:relative;transform-style:preserve-3d;will-change:transform}
+.tilt.tilting{transition:transform .12s ease-out,box-shadow .3s!important;box-shadow:0 35px 60px -20px #0009,0 0 40px -18px var(--accent)}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#c6ff6124,transparent 60%)}
+.tilt.tilting::after{opacity:1}
+.hero-stage{perspective:1000px}
+.hero-stage>.stage-orb,.hero-stage>.float-panel{transition:translate .35s ease-out}
+.stars3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  .section h2{animation:rise3d linear both;animation-timeline:view();animation-range:entry 0% cover 28%;transform-origin:50% 100%}
+  .step>div{animation:swing3d linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+ }
+}
+@keyframes rise3d{from{opacity:.15;transform:perspective(700px) rotateX(55deg) translateY(30px)}}
+@keyframes swing3d{from{opacity:.2;transform:perspective(800px) rotateY(-28deg) translateX(40px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stars3d{display:none}}
