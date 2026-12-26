@@ -16,3 +16,20 @@ html{scroll-behavior:smooth}
 @keyframes rise3d{from{opacity:.15;transform:perspective(700px) rotateX(55deg) translateY(30px)}}
 @keyframes swing3d{from{opacity:.2;transform:perspective(800px) rotateY(-28deg) translateX(40px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stars3d{display:none}}
+
+/* Glass layer */
+.work-card,.tool-card,.contact-card,.repo-card,.float-panel,.timeline .step>div{
+ background:linear-gradient(135deg,color-mix(in srgb,var(--surface) 68%,transparent),color-mix(in srgb,var(--surface) 38%,transparent));
+ -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+ border:1px solid color-mix(in srgb,var(--text) 15%,transparent);
+ box-shadow:inset 0 1px 0 #ffffff24,0 24px 60px -28px #000a}
+.timeline .step>div{padding:20px 24px;border-radius:18px}
+header.scrolled{background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+.scene3d{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;perspective:900px}
+.glow{position:absolute;width:46vmax;height:46vmax;border-radius:50%;opacity:.3;background:radial-gradient(circle,var(--c),transparent 65%);animation:drift 18s ease-in-out infinite alternate}
+.cube{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:spin3d var(--t) linear infinite}
+.cube i{position:absolute;inset:0;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);border-radius:14%;background:linear-gradient(135deg,#ff6ec72e,#a78bfa14);transform:var(--f) translateZ(calc(var(--s)/2))}
+@keyframes spin3d{to{transform:rotateX(360deg) rotateY(360deg)}}
+@keyframes drift{to{transform:translate3d(10vw,8vh,0) scale(1.15)}}
+@media(max-width:700px){.cube:nth-of-type(n+3){display:none}.cube{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.scene3d *{animation:none}}

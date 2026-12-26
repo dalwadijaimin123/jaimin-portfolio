@@ -81,3 +81,17 @@
     if (visible && !running) { running = true; requestAnimationFrame(draw); }
   }).observe(stage);
 })();
+
+// Background colour glows and slowly turning glass cubes.
+(() => {
+  const scene = document.createElement('div');
+  scene.className = 'scene3d'; scene.setAttribute('aria-hidden', 'true');
+  const glows = [['#ff6ec7','-12%','-10%'], ['#7c3aed','65%','25%'], ['#a855f7','10%','65%']]
+    .map(([c, x, y]) => `<div class="glow" style="--c:${c};left:${x};top:${y}"></div>`);
+  const faces = ['rotateY(0deg)','rotateY(90deg)','rotateY(180deg)','rotateY(-90deg)','rotateX(90deg)','rotateX(-90deg)']
+    .map(f => `<i style="--f:${f}"></i>`).join('');
+  const cubes = [[70,'4%','22%',22], [44,'91%','16%',17], [96,'88%','70%',30], [36,'7%','80%',15], [28,'48%','11%',19]]
+    .map(([s, x, y, t]) => `<div class="cube" style="--s:${s}px;--t:${t}s;left:${x};top:${y}">${faces}</div>`);
+  scene.innerHTML = glows.join('') + cubes.join('');
+  document.body.prepend(scene);
+})();
